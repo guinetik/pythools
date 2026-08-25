@@ -1,0 +1,1 @@
+# adb pull, resilient: standard library only — no third-party dependencies.

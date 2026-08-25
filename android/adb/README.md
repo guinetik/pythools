@@ -1,10 +1,6 @@
 # adb pull, but resilient 🤖📥
 
-A recursive Android → PC file puller for the worst case. Born from an actual
-Galaxy Z Fold3 recovery: dead inner touchscreen, PIN entered by other means,
-then ~39 GB of photos and videos dragged off over a **USB link that kept
-dropping mid-transfer**. Plain `adb pull` gave up a dozen times and lost
-gigabytes each time. This tool doesn't.
+A recursive Android → PC file puller for the worst case. Born from an actual Galaxy Z Fold3 recovery: dead inner touchscreen, PIN entered by *esoteric* means, then ~39 GB of photos and videos dragged off over a **USB link that kept dropping mid-transfer**. Plain `adb pull` gave up a dozen times and lost gigabytes each time. This tool doesn't.
 
 ## Why not just `adb pull /sdcard ./backup`?
 
@@ -12,8 +8,7 @@ Because on a flaky link that one command will:
 
 - **die partway and restart from zero** — no resume, so every drop is expensive
 - **hang forever** on a single wedged file, freezing the whole transfer
-- **choke on filenames** with accents/spaces when `adb.exe` gets them via the
-  Windows command line
+- **choke on filenames** with accents/spaces when `adb.exe` gets them via the Windows command line
 - **silently "lose"** files whose names end in a dot (Windows strips it)
 - give you **no proof** the copy is actually complete
 
@@ -31,8 +26,7 @@ Because on a flaky link that one command will:
 ## Requirements
 
 - Python 3.7+
-- `adb` in PATH, with **USB debugging authorized** on the device
-  (unlock the phone → accept the "Allow USB debugging" prompt)
+- `adb` in PATH, with **USB debugging authorized** on the device (unlock the phone → accept the "Allow USB debugging" prompt)
 
 No pip dependencies — standard library only.
 
@@ -57,10 +51,7 @@ python pull.py /sdcard/DCIM --dest ./backup --serial RQCT102JLBJ
 
 ### ⚠️ Windows shells and `/sdcard` paths
 
-**Git Bash / MSYS rewrites `/sdcard/...` into a Windows path** (e.g.
-`C:/Program Files/Git/sdcard/...`) *before Python sees it*, so the tool gets a
-bogus remote path and finds 0 files. Run it from **PowerShell or cmd**, or
-prefix the command with `MSYS_NO_PATHCONV=1`. From PowerShell it Just Works.
+**Git Bash / MSYS rewrites `/sdcard/...` into a Windows path** (e.g.`C:/Program Files/Git/sdcard/...`) *before Python sees it*, so the tool gets a bogus remote path and finds 0 files. Run it from **PowerShell or cmd**, or prefix the command with `MSYS_NO_PATHCONV=1`. From PowerShell it Just Works.
 
 ## Options
 
@@ -84,7 +75,5 @@ prefix the command with `MSYS_NO_PATHCONV=1`. From PowerShell it Just Works.
 python -m pytest test_pull.py -q
 ```
 
-Covers the parts where the real bugs lived: CRLF-tainted inventory parsing,
-`/sdcard`→local path mapping, per-size timeout scaling, Windows trailing-dot
-normalization, resumable skip-by-size, and the retry/self-heal loop (via a
-deterministic fake adb client — no phone needed).
+Covers the parts where the real bugs lived: CRLF-tainted inventory parsing, `/sdcard`→local path mapping, per-size timeout scaling, Windows trailing-dot
+normalization, resumable skip-by-size, and the retry/self-heal loop (via a deterministic fake adb client — no phone needed).

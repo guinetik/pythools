@@ -1,0 +1,2 @@
+# Python standard library only - no external dependencies required!
+# FFmpeg must be installed separately on the system
